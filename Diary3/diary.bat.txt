@@ -1,0 +1,67 @@
+@echo off
+title Diary2
+
+set "FOLDER=Diary2"
+if not exist "%FOLDER%" mkdir "%FOLDER%"
+
+:: Create password if missing
+if not exist "%FOLDER%\password.txt" (
+    cls
+    echo =================
+    echo      Diary2
+    echo =================
+    echo Create your password:
+    set /p pass=Password: 
+    >"%FOLDER%\password.txt" echo %pass%
+    echo Diary2 created!
+    pause
+)
+
+:login
+cls
+echo =================
+echo      Diary2
+echo =================
+set /p enter=Enter password: 
+
+for /f "delims=" %%a in (%FOLDER%\password.txt) do set saved=%%a
+
+if "%enter%"=="%saved%" goto diary
+
+echo ERROR: Wrong password!
+pause
+goto login
+
+
+:diary
+cls
+echo =================
+echo      Diary2
+echo =================
+echo 1. Write entry
+echo 2. Read diary
+echo 3. Exit
+echo.
+set /p choice=
+
+if "%choice%"=="1" goto write
+if "%choice%"=="2" goto read
+if "%choice%"=="3" exit
+goto diary
+
+
+:write
+cls
+echo Write entry:
+set /p text=
+echo %date% %time% - %text%>>"%FOLDER%\Diary2.txt"
+echo Saved!
+pause
+goto diary
+
+
+:read
+cls
+type "%FOLDER%\Diary2.txt"
+pause
+goto diary
